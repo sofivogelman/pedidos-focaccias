@@ -315,6 +315,106 @@
         }
 
     </style>
+
+    <!-- ═══ TEMA NAVIDEÑO — para volver al diseño de siempre, borrá este bloque <style> entero ═══ -->
+    <style>
+        :root {
+            --sage-green: #2F5D3A;
+            --light-sage: #E3EEE4;
+            --beige: #F7F1E5;
+            --dark-green: #1F2A1F;
+            --border-color: #DCC9A3;
+            --soft-red: #A62B26;
+            --gold: #C9A24B;
+            --gold-light: #F8EFD9;
+            --teal: #2F5D3A;
+            --teal-dark: #1E3A2B;
+            --xmas-red: #A62B26;
+            --xmas-red-dark: #86211D;
+        }
+
+        body {
+            background-color: #1E3A2B;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='.16' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M28 14v24M17.6 20l20.8 12M17.6 32l20.8-12'/%3E%3Cpath d='M106 84v18M98.2 88.5l15.6 9M98.2 97.5l15.6-9'/%3E%3C/g%3E%3Ccircle cx='80' cy='36' r='1.8' fill='%23FFFFFF' fill-opacity='.18'/%3E%3Ccircle cx='36' cy='112' r='1.8' fill='%23C9A24B' fill-opacity='.35'/%3E%3C/svg%3E");
+            padding: 28px 16px;
+        }
+
+        .form-container {
+            border: 6px solid var(--xmas-red);
+            box-shadow: 0 0 0 3px var(--gold), 0 18px 40px rgba(0, 0, 0, 0.35);
+            background-color: #FFFCF6;
+        }
+
+        .form-header {
+            position: relative;
+            background-color: var(--beige);
+            border-bottom: none;
+            padding-bottom: 18px;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='76' viewBox='0 0 190 150'%3E%3Cpath d='M90 80C70 40 30 30 8 44c14 6 12 18 22 22-8 10 0 24 12 22 6 12 22 12 28 6 6 4 16-2 20-14z' fill='%232E6B3F' stroke='%231B4528' stroke-width='3'/%3E%3Cpath d='M96 78c14-42 54-58 84-48-14 8-10 20-20 26 10 10 2 24-10 24-4 14-20 16-26 10-8 6-20 2-28-12z' fill='%233B7D4C' stroke='%231B4528' stroke-width='3'/%3E%3Ccircle cx='86' cy='92' r='13' fill='%23C43A31'/%3E%3Ccircle cx='108' cy='96' r='12' fill='%23B3261E'/%3E%3Ccircle cx='97' cy='114' r='12' fill='%23D04A3F'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='76' viewBox='0 0 190 150'%3E%3Cg transform='matrix(-1 0 0 1 190 0)'%3E%3Cpath d='M90 80C70 40 30 30 8 44c14 6 12 18 22 22-8 10 0 24 12 22 6 12 22 12 28 6 6 4 16-2 20-14z' fill='%232E6B3F' stroke='%231B4528' stroke-width='3'/%3E%3Cpath d='M96 78c14-42 54-58 84-48-14 8-10 20-20 26 10 10 2 24-10 24-4 14-20 16-26 10-8 6-20 2-28-12z' fill='%233B7D4C' stroke='%231B4528' stroke-width='3'/%3E%3Ccircle cx='86' cy='92' r='13' fill='%23C43A31'/%3E%3Ccircle cx='108' cy='96' r='12' fill='%23B3261E'/%3E%3Ccircle cx='97' cy='114' r='12' fill='%23D04A3F'/%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 6px top 6px, right 6px top 6px;
+        }
+
+        /* Guirnalda debajo del encabezado */
+        .form-header::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 5px;
+            background: repeating-linear-gradient(90deg,
+                #A62B26 0 16px, #FFFCF6 16px 22px,
+                #2F5D3A 22px 38px, #FFFCF6 38px 44px,
+                #C9A24B 44px 60px, #FFFCF6 60px 66px);
+        }
+
+        .form-header h1 {
+            color: var(--teal-dark);
+        }
+
+        .form-header p::after {
+            content: "✦ Felices Fiestas ✦";
+            display: block;
+            margin-top: 4px;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 18px;
+            letter-spacing: 0.02em;
+            text-transform: none;
+            color: var(--xmas-red);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            box-shadow: 0 0 0 3px rgba(47, 93, 58, 0.18);
+        }
+
+        .add-item-btn:hover {
+            background-color: rgba(47, 93, 58, 0.08);
+        }
+
+        .total-price {
+            color: var(--xmas-red);
+        }
+
+        button[type="submit"],
+        .modal-btn {
+            background-color: var(--xmas-red);
+        }
+
+        button[type="submit"]:hover,
+        .modal-btn:hover {
+            background-color: var(--xmas-red-dark);
+        }
+
+        .modal-box {
+            border: 3px solid var(--xmas-red);
+            box-shadow: 0 0 0 3px var(--gold), 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+    </style>
 </head>
 <body>
 
