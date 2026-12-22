@@ -316,6 +316,42 @@
 
     </style>
 
+    <style>
+        .envio-leyenda {
+            margin: 8px 0 0;
+            padding: 10px 12px;
+            font-size: 13px;
+            line-height: 1.45;
+            color: var(--dark-green);
+            background: var(--gold-light);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+        .envio-detalle {
+            margin-top: 15px;
+            font-size: 14px;
+            color: var(--dark-green);
+        }
+        .envio-fila {
+            display: flex;
+            justify-content: space-between;
+            padding: 3px 0;
+        }
+        .envio-falta {
+            font-size: 12px;
+            font-style: italic;
+            color: var(--sage-green);
+            text-align: right;
+            margin-top: 2px;
+        }
+        .envio-falta:empty { display: none; }
+        .envio-detalle + .total-price {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border-color);
+        }
+    </style>
+
     <!-- ═══ TEMA NAVIDEÑO — para volver al diseño de siempre, borrá este bloque <style> entero ═══ -->
     <style>
         :root {
@@ -450,6 +486,7 @@
                 </select>
 
                 <p class="disclaimer-zona">⚠️ Importante: Las entregas están sujetas a coordinación previa de días y horarios.</p>
+                <p class="envio-leyenda">🚚 Envío <strong>$3.000</strong> en pedidos menores a $20.000. ¡Desde <strong>$20.000</strong> el envío es gratis!</p>
 
                 <div id="barrioEspecificoContainer" style="display: none; margin-top: 10px;">
                     <input type="text" id="barrioEspecifico" name="barrioEspecifico" placeholder="¿Dónde? (Ej: San Isidro Labrador u otra zona)">
@@ -545,6 +582,11 @@
 
                 <button type="button" class="add-item-btn" onclick="agregarItem()">+ Agregar otro producto</button>
 
+                <div class="envio-detalle" id="envioDetalle" style="display:none">
+                    <div class="envio-fila"><span>Subtotal</span><span id="subtotalTexto">$0</span></div>
+                    <div class="envio-fila"><span>Envío</span><span id="envioTexto">$0</span></div>
+                    <div class="envio-falta" id="envioFalta"></div>
+                </div>
                 <div class="total-price" id="totalTexto">Total: $0</div>
             </div>
 
@@ -738,7 +780,38 @@
                 }
             });
 
+            // Envío: $3.000 para pedidos menores a $20.000
+            var subtotal = total;
+            var envio    = calcularEnvio(subtotal);
+            total        = subtotal + envio;
+
+            var detalle = document.getElementById('envioDetalle');
+            if (subtotal > 0) {
+                detalle.style.display = 'block';
+                document.getElementById('subtotalTexto').innerText = '$' + subtotal.toLocaleString('es-AR');
+                document.getElementById('envioTexto').innerText    = envio > 0 ? '$' + envio.toLocaleString('es-AR') : '¡Gratis!';
+                document.getElementById('envioFalta').innerText    = envio > 0
+                    ? 'Te faltan $' + (ENVIO_GRATIS_DESDE - subtotal).toLocaleString('es-AR') + ' para tener envío gratis'
+                    : '';
+            } else {
+                detalle.style.display = 'none';
+            }
+
             document.getElementById('totalTexto').innerText = total > 0 ? "Total: $" + total.toLocaleString('es-AR') : "Total: $0";
+        }
+
+        const COSTO_ENVIO        = 3000;
+        const ENVIO_GRATIS_DESDE = 20000;
+
+        function calcularEnvio(subtotal) {
+            return (subtotal > 0 && subtotal < ENVIO_GRATIS_DESDE) ? COSTO_ENVIO : 0;
+        }
+
+        function textoEnvio() {
+            var t = document.getElementById('envioTexto');
+            var d = document.getElementById('envioDetalle');
+            if (!t || !d || d.style.display === 'none') return '';
+            return 'Envío: ' + t.innerText;
         }
 
         function agregarItem() {
@@ -854,7 +927,7 @@
                 telefono:     document.getElementById('telefono').value,
                 zona:         zonaFinal,
                 dia:          (document.getElementById('fechaEntrega').value || '') + (document.getElementById('momentoSeleccionado').value ? ' - ' + document.getElementById('momentoSeleccionado').value : ''),
-                aclaraciones: document.getElementById('aclaraciones').value,
+                aclaraciones: [textoEnvio(), document.getElementById('aclaraciones').value].filter(Boolean).join(' · '),
                 total:        document.getElementById('totalTexto').innerText.replace("Total: ", ""),
                 items:        itemsAgregados
             };
