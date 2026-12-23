@@ -483,10 +483,12 @@
                     <option value="Terrazas/Casas de Santa Maria">Terrazas/Casas de Santa Maria</option>
                     <option value="Barrio de Villa Nueva">Barrio de Villa Nueva</option>
                     <option value="Otro">Otro</option>
+                    <option value="Retiro">🛍️ Retiro (sin envío)</option>
                 </select>
 
                 <p class="disclaimer-zona">⚠️ Importante: Las entregas están sujetas a coordinación previa de días y horarios.</p>
-                <p class="envio-leyenda">🚚 Envío <strong>$3.000</strong> en pedidos menores a $20.000. ¡Desde <strong>$20.000</strong> el envío es gratis!</p>
+                <p class="envio-leyenda">🚚 Envío <strong>$3.000</strong> en pedidos menores a $20.000. ¡Desde <strong>$20.000</strong> el envío es gratis! Si elegís <strong>Retiro</strong>, no pagás envío.</p>
+                <p class="envio-leyenda" id="retiroAviso" style="display:none">🛍️ Elegiste <strong>retiro</strong>: no se cobra envío. Te pasamos la dirección y el horario por WhatsApp.</p>
 
                 <div id="barrioEspecificoContainer" style="display: none; margin-top: 10px;">
                     <input type="text" id="barrioEspecifico" name="barrioEspecifico" placeholder="¿Dónde? (Ej: San Isidro Labrador u otra zona)">
@@ -676,6 +678,8 @@
                 input.removeAttribute('required');
                 input.value = '';
             }
+            document.getElementById('retiroAviso').style.display = selectElement.value === 'Retiro' ? 'block' : 'none';
+            calcularTotal();
         }
 
         function manejarCambioFormato(selectElement) {
@@ -789,7 +793,7 @@
             if (subtotal > 0) {
                 detalle.style.display = 'block';
                 document.getElementById('subtotalTexto').innerText = '$' + subtotal.toLocaleString('es-AR');
-                document.getElementById('envioTexto').innerText    = envio > 0 ? '$' + envio.toLocaleString('es-AR') : '¡Gratis!';
+                document.getElementById('envioTexto').innerText    = esRetiro() ? 'Retiro, sin cargo' : (envio > 0 ? '$' + envio.toLocaleString('es-AR') : '¡Gratis!');
                 document.getElementById('envioFalta').innerText    = envio > 0
                     ? 'Te faltan $' + (ENVIO_GRATIS_DESDE - subtotal).toLocaleString('es-AR') + ' para tener envío gratis'
                     : '';
@@ -804,13 +808,20 @@
         const ENVIO_GRATIS_DESDE = 20000;
 
         function calcularEnvio(subtotal) {
+            if (esRetiro()) return 0;
             return (subtotal > 0 && subtotal < ENVIO_GRATIS_DESDE) ? COSTO_ENVIO : 0;
+        }
+
+        function esRetiro() {
+            var z = document.getElementById('zona');
+            return !!z && z.value === 'Retiro';
         }
 
         function textoEnvio() {
             var t = document.getElementById('envioTexto');
             var d = document.getElementById('envioDetalle');
             if (!t || !d || d.style.display === 'none') return '';
+            if (esRetiro()) return 'Retiro (sin envío)';
             return 'Envío: ' + t.innerText;
         }
 
